@@ -18,7 +18,7 @@ Karmies emojis support shareable, interactive actions accessible to the end user
 
 Similar to emojis, images within actions are automatically optimized and distributed in several image sizes and formats to support a wide variety of devices across the most common platforms. Action images differ from emoji images in that the displayed sizes are larger than the icon-based emojis.
 
-For best results, action artwork should be provided as a **1440x1440 PNG image** with no padding or border, no compression, and a white background. Before submitting your artwork to Karmies, you should verify your artwork is consistently legible at the following display widths in a variety of device pixel densities from 1x up to 4x:
+For best results, action artwork should be provided as a **1440px wide PNG image** with no padding or border, no compression, and a white background. Before submitting your artwork to Karmies, you should verify your artwork is consistently legible at the following display widths in a variety of device pixel densities from 1x up to 4x:
 
  - **150pt width** - thumbnail size
  - **300pt width** - medium rectangle size
