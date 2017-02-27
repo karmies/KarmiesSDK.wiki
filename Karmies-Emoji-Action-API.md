@@ -3,6 +3,11 @@ The Karmies Emoji Action API consists of a series of URL conventions and HTML5 M
 ## API Technology
 The Karmies Emoji Action API is implemented as a web app which may be run via a standard web browser, via a webview such as those provided in the iOS or Android operating system, or via an iFrame in a website. The web app implementation of the Emoji Action API is referred to as the "Karmies Emoji Action Runtime". The Karmies Emoji Action Runtime accepts configuration parameters via URL, as described below, and information may be passed between the host app and the Emoji Action Runtime via HTML5 Message events.
 
+## Karmies Emoji Action API Workflow
+The Karmies Emoji Action API works with messaging apps to create customized Karmies emojis from within the messaging app, and to view customized Karmies emojis. Here is a diagram indicating how Alice uses her messaging app to create a customized Karmies emoji and send it to her friend Bob, who then uses his messaging app to view the message.
+
+![Customized Karmies Emoji Workflow](https://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgQ3VzdG9taXplZCBLYXJtaWVzIFdvcmtmbG93CgpBbGljZS0-AAIFJ3MgTWVzc2FnaW5nIEFwcDogKkluc2VydHMgImRvZyIgZW1vamkgaW50byBtACQFZQAgIFRhcHMgb24ANAwAbQcAXRAtPkUAWQVBY3Rpb24gUnVudGltZTogSW5zdGFudGlhdGUgAA4UXG4gZm9yAFQNAIE4FSAtPiAAgWgFOiBEaXNwbGF5ADoVCgpOb3RlIG92ZXIAWhU6IExvb2sgdXAgY29uZmlndXJlZCBcbiBhAIEyBXMAexEAgUEUAHgTaW50ZXJhY3RpdmUAQwhcbgBXCwCBThUgLT4AgQ0XKkZpbGxzIG91dCBmb3JtIGFuZCB0YXBzIFN1Ym1pdCBidXR0b24KAIEAHgCDfRJQdWJsaXNoIHNwZWNpYWwgdG9rZW4gdmlhIGV2ZW50AIIwCwCEORdDbG9zZSB0aACDNRYAgkMFbmQgc2F2ZQBVD1xuIGF0dGFjaGVkIHRvAINBLVVwZGF0ZQCFNgwsIFxuIGluZGljYXRpbmcgaXQgaGFzIGJlZW4gYwCGJAkAhhUHAIF0GyogAIVaBVNlbmQAgkoIAIRiGUJvYgCGTRIANQVlbnRpcmUAhkkIAIEVB2NsdWRpbmcAgiYFAIJhDQCBNwV0bwCCPwVyZWNpcGllbnQAhSkMAFQVUmVwbGFjAIJGD1xud2l0aCBkb2cAhxIHAIEREwCBNAc6ICoAhi4HcwCHcQkKQm9iAIFBGQCHZBUAgXETAIcsSlxuIACBSgUAhQ8NAIE2HQCHQUZzYXZlZCB1c2VyLWdlbmVyYXRlZCBpbmZvAIkSBwCDMREAh3oZAIEIDQA-GQCCbwgAh2IXUmVhZHMAhl0FAIsbBwCHcgoiAIZ5BSIgd2hlbiBkb25lAIdmGgCFGRUAh3YIYwCHQAUAh2IQAIVMFQCHUh4K&s=omegapple)
+
 ## URL Configuration
 Configuration of the Karmies Emoji Action Runtime is achieved through specifying URL parameters in the URL used to open the Karmies Emoji Action Runtime.
 
@@ -71,3 +76,40 @@ The following event data object properties are supported:
 
  * `image {string}`: If provided, this event property prompts the Emoji Action Runtime to accept an image file uploaded by the end user. Value must be a Data URL string representing a PNG, GIF, or JPEG image. **Android 4.x only**
  * `submit {boolean}`: If set, this event property prompts the Emoji Action Runtime to submit the form containing user-generated information. Note, this event is only relevant for integrators who use the `format` URL parameter to hide the submit button built in to the Emoji Action Runtime.
+
+## Appendix: Web Sequence Diagram Source:
+
+The following configuration was used to create the Web Sequence Diagram above:
+
+    title Customized Karmies Workflow
+
+    Alice->Alice's Messaging App: *Inserts "dog" emoji into message
+    Alice->Alice's Messaging App: *Taps on "dog" emoji
+
+    Alice's Messaging App->Emoji Action Runtime: Instantiate Emoji Action Runtime\n for "dog" emoji
+    Alice's Messaging App -> Alice: Display Emoji Action Runtime
+
+    Note over Emoji Action Runtime: Look up configured \n actions for "dog" emoji
+    Emoji Action Runtime -> Alice: Display interactive actions\nconfigured for "dog" emoji
+    Alice -> Emoji Action Runtime: *Fills out form and taps Submit button
+
+    Emoji Action Runtime -> Alice's Messaging App: Publish special token via event
+    Note over Alice's Messaging App: Close the Emoji Action Runtime \n and save special token \n attached to "dog" emoji
+    Alice's Messaging App -> Alice: Update "dog" emoji, \n indicating it has been customized
+
+    Alice -> Alice's Messaging App: * Taps Send button
+    Alice's Messaging App -> Bob's Messaging App: Send entire message, \n including the special token, \n to the recipient
+
+    Note over Bob's Messaging App: Replace special token\nwith dog emoji
+    Bob's Messaging App -> Bob: *Displays message
+
+    Bob -> Bob's Messaging App: *Taps on "dog" emoji
+    Bob's Messaging App->Emoji Action Runtime: Instantiate Emoji Action Runtime\n for "dog" emoji\n with special token
+    Bob's Messaging App -> Bob: Display Emoji Action Runtime
+
+    Note over Emoji Action Runtime: Look up saved user-generated info\n for the special token
+    Emoji Action Runtime -> Bob: Display saved user-generated info
+    Bob -> Emoji Action Runtime: *Reads the message and taps "Close" when done
+
+    Emoji Action Runtime -> Bob's Messaging App: Publish close event
+    Note over Bob's Messaging App: Close the Emoji Action Runtime
