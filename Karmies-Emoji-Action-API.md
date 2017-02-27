@@ -1,7 +1,7 @@
 The Karmies Emoji Action API consists of a series of URL conventions and HTML5 Message events, allowing integrators to incorporate user experiences into their apps behind Karmies emojis.
 
 ## API Technology
-The Karmies Emoji Action API is implemented as a web app which may be run via a standard web browser, via a webview such as those provided in the iOS or Android operating system, or via an iFrame in a website. The web app implementation of the Emoji Action API is referred to as the "Karmies Emoji Action Runtime". The Karmies Emoji Action Runtime accepts configuration parameters via URL, as described below, and information may be passed between the integrator app and the web app at runtime via HTML5 Message events.
+The Karmies Emoji Action API is implemented as a web app which may be run via a standard web browser, via a webview such as those provided in the iOS or Android operating system, or via an iFrame in a website. The web app implementation of the Emoji Action API is referred to as the "Karmies Emoji Action Runtime". The Karmies Emoji Action Runtime accepts configuration parameters via URL, as described below, and information may be passed between the integrator app and the host app via HTML5 Message events.
 
 ## URL Configuration
 Configuration of the Karmies Emoji Action Runtime is achieved through specifying URL parameters in the URL used to open the Karmies Emoji Action Runtime.
