@@ -31,7 +31,7 @@ This optional parameter allows the integrator to request a certain action be act
 The Karmies Emoji Action Runtime operates in one of three modes.
 
  - `received` [Default] - In received mode, a read-only message is displayed for the intended recipient of the message. The message may be interactive, but cannot be modified or saved.
- - `Editable` - In `editable` mode, an interactive experience allows a user to create a new message or edit an existing message for the purpose of sharing that message with another person. Note that not all actions support an `editable` mode - some actions are read-only (for example, emoji profiles).
+ - `Editable` - In `editable` mode, an interactive experience allows a user to create a new message or edit an existing message for the purpose of sharing that message with another person. Note that not all actions support an `editable` mode - some actions are read-only (for example, emoji profiles). In these cases, `editable` mode may be requested by the host app, and the Emoji Action Runtime will gracefully fall back to a non-editable mode with no error.
  - `Sent` - `Sent` mode is similar to `received` mode, with one subtle distinction: The message is displayed for the author of the message, rather than the final recipient. Some messages have special actions when viewed by the final recipient, for example, a self-destructing message; these recipient-only special actions are not triggered in `sent` mode.
 
 ### URL `embedded` parameter (optional)
