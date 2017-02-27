@@ -62,7 +62,7 @@ The `data` property of the message event is an object which may contain one or m
 
 ### Events Consumed by the Emoji Action Runtime
 
-Native mobile apps embedding the Emoji Action Runtime via a webview may communicate with the Emoji Action Runtime by invoking events from the Javascript context of the webview. To correctly invoke the "bridge" method in reaction to message events, use the following code snippet, executed in the context of the webview:
+Native mobile apps embedding the Emoji Action Runtime via a webview may communicate with the Emoji Action Runtime by invoking events from the Javascript context of the webview. To send events to the Emoji Action Runtime, use the following code snippet, executed in the context of the webview:
 
     /* `data` must be an object containing event data */
     window.postMessage(data, '*');
