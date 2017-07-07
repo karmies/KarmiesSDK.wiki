@@ -1,4 +1,4 @@
-# Karmies Publisher On-boarding Process
+# Karmies Publisher Onboarding Process
 
 A series of simple steps are necessary to begin operating as a Karmies-affiliated publisher. These steps are laid out here and may change over time as we refine our process.
 
